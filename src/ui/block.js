@@ -1,3 +1,4 @@
+// packages/logic-graph/src/ui/block.js
 import { finishRenderMath } from "obsidian";
 import { ANALYSIS_MAX_INPUTS } from "../core/constants.js";
 import { parse } from "../core/parser.js";
@@ -64,7 +65,11 @@ export function renderBlock(src, el, plugin) {
     highlight();
   }
   
-  const toggle = (n) => setInputs({ [n]: inputState[n] ? 0 : 1 });
+  const toggle = (n) => {
+    const currentVal = mainDiagram ? mainDiagram.sim.vals[n] : inputState[n];
+    setInputs({ [n]: currentVal ? 0 : 1 });
+  };
+  
   const pickIndex = (m) => {
     const patch = {};
     c.inputs.forEach((n, k) => { patch[n] = m >> c.inputs.length - 1 - k & 1; });

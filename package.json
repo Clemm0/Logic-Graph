@@ -6,7 +6,6 @@
     "build": "node esbuild.config.mjs production"
   },
   "devDependencies": {
-    "builtin-modules": "^5.5.0",
     "esbuild": "^0.19.12",
     "obsidian": "^1.14.4"
   },

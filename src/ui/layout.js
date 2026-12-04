@@ -13,6 +13,7 @@ export function gatePath(shape, H) {
     case "AND": return `M0,0 H${52 - r} A${r},${r} 0 0 1 ${52 - r},${H} H0 Z`;
     case "OR":
     case "XOR": return `M0,0 Q32,0 52,${r} Q32,${H} 0,${H} Q14,${r} 0,0 Z`;
+    case "MUX": return `M0,0 L52,${H * 0.2} L52,${H * 0.8} L0,${H} Z`;
     default: return `M0,0 L52,${r} L0,${H} Z`;
   }
 }
@@ -24,7 +25,6 @@ export const laneY = (lane) => 6 + 6 * lane;
 export const channelNeed = (tracks) => CH_FIRST + CH_STEP * Math.max(0, tracks - 1) + CH_MARGIN;
 
 export function layout(c, geo) {
-  // ... (Leave this exact same, no changes needed here)
   const SP = 40 + geo.vgap, GAP = geo.vgap, T0 = TOP + (geo.topPad || 0);
   const level = {}, cy = {};
   c.inputs.forEach((n, i) => {
@@ -89,7 +89,6 @@ export function planRoutes(c, L, hgap) {
 }
 
 export function planChannels(c, L, plan) {
-  // ... (Leave this exact same, no changes needed here)
   const byLevel = new Map();
   c.order.forEach((g) => {
     if (!byLevel.has(g.level)) byLevel.set(g.level, []);

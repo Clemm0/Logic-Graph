@@ -38,12 +38,13 @@ export class LogicGraphSettingTab extends PluginSettingTab {
       new Setting(containerEl).setName("Max inputs at a time").setDesc(`Circuits with more inputs show an error. 1 to ${HARD_MAX_INPUTS}. Truth tables, Karnaugh maps and simplification are only available up to ${ANALYSIS_MAX_INPUTS} inputs (2^n rows).`),
       "maxInputs", 1, HARD_MAX_INPUTS, true
     );
-    num(new Setting(containerEl).setName("Max gates at a time").setDesc(`1 to ${HARD_MAX_GATES}.`), "maxGates", 1, HARD_MAX_GATES, true);
     
+    num(new Setting(containerEl).setName("Max gates at a time").setDesc(`1 to ${HARD_MAX_GATES}.`), "maxGates", 1, HARD_MAX_GATES, true);
+
     num(
       new Setting(containerEl)
         .setName("Max MUX inputs")
-        .setDesc(`The maximum number of inputs a single MUX gate can take. 2 to ${HARD_MAX_MUX_INPUTS}. Note: Valid MUX sizes are 3, 6, 11, 20 inputs.`), 
+        .setDesc(`The maximum number of inputs a single MUX gate can take. 2 to ${HARD_MAX_MUX_INPUTS}.`), 
       "maxMuxInputs", 2, HARD_MAX_MUX_INPUTS, true
     );
 

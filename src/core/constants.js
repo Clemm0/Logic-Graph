@@ -4,7 +4,6 @@ export const HARD_MAX_GATES = 256;
 export const ANALYSIS_MAX_INPUTS = 12;
 export const MAX_GATE_FANIN = 6;
 
-// New MUX limits
 export const HARD_MAX_MUX_INPUTS = 16;
 export const DEFAULT_MAX_MUX_INPUTS = 8;
 

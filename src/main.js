@@ -19,7 +19,7 @@ export default class LogicGraphPlugin extends Plugin {
     this.addSettingTab(new LogicGraphSettingTab(this.app, this));
     
     this.api = {
-      version: this.manifest.version, // Fixed: use Obsidian's native manifest
+      version: this.manifest.version,
       parse: (src, limits) => parse(src, limits),
       getSettings: () => this.settings,
       providers: PROVIDERS,
@@ -30,19 +30,6 @@ export default class LogicGraphPlugin extends Plugin {
       this.registerMarkdownCodeBlockProcessor(lang, (source, el) => {
         const handle = renderBlock(source, el, this);
         if (handle && handle.dispose) this.liveBlocks.add(handle);
-        
-        if (typeof MutationObserver !== "undefined") {
-          const mo = new MutationObserver(() => {
-            if (!el.isConnected) {
-              mo.disconnect();
-              if (handle && handle.dispose) {
-                handle.dispose();
-                this.liveBlocks.delete(handle);
-              }
-            }
-          });
-          mo.observe(document.body, { childList: true, subtree: true });
-        }
       });
     });
 
