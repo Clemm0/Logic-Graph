@@ -1,3 +1,4 @@
+// packages/logic-graph/src/settings/settings.js
 import { 
   clamp, DEFAULT_MAX_INPUTS, DEFAULT_MAX_GATES, 
   HARD_MAX_INPUTS, HARD_MAX_GATES, REDUCE_METHODS, TIMING_VIEWS,
@@ -5,6 +6,7 @@ import {
 } from "../core/constants.js";
 
 export const DEFAULTS = {
+  language: "auto",
   maxInputs: DEFAULT_MAX_INPUTS,
   maxGates: DEFAULT_MAX_GATES,
   maxMuxInputs: DEFAULT_MAX_MUX_INPUTS,

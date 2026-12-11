@@ -1,7 +1,8 @@
 // packages/logic-graph/src/ui/copy.js
 import { Notice } from "obsidian";
 import { nm } from "../core/latex.js";
-import * as import_obsidian3 from "obsidian";
+import { t } from "../i18n.js";
+
 export function toLatexSource(exprs) {
   return exprs.map((e) => {
     const lines = [];
@@ -10,14 +11,11 @@ export function toLatexSource(exprs) {
     return lines.join("\n");
   }).join("\n");
 }
+
 export function toMermaid(c) {
   const id = {};
-  c.inputs.forEach((n) => {
-    id[n] = "in_" + n;
-  });
-  c.order.forEach((g, i) => {
-    id[g.out] = "g" + (i + 1);
-  });
+  c.inputs.forEach((n) => { id[n] = "in_" + n; });
+  c.order.forEach((g, i) => { id[g.out] = "g" + (i + 1); });
   const out = ["flowchart LR"];
   c.inputs.forEach((n) => out.push(`  ${id[n]}([${n}])`));
   c.order.forEach((g) => out.push(`  ${id[g.out]}[${g.type}]`));
@@ -26,9 +24,13 @@ export function toMermaid(c) {
   c.outputs.forEach((n) => out.push(`  ${id[n]} --> out_${n}`));
   return "```mermaid\n" + out.join("\n") + "\n```";
 }
-export function copy(text) {
-  const done = () => new import_obsidian3.Notice("Copied to clipboard");
-  if (typeof navigator !== "undefined" && navigator.clipboard) navigator.clipboard.writeText(text).then(done);
-  else done();
-}
 
+export function copy(text) {
+  const done = () => new Notice(t('notice_copied'));
+  const fail = () => new Notice(t('notice_copy_failed'));
+  if (typeof navigator !== "undefined" && navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(done).catch(fail);
+  } else {
+    done();
+  }
+}

@@ -13,9 +13,10 @@ Draw logic circuits, truth tables, Karnaugh maps, and timing diagrams straight f
 
 ## Features
 
-- **Circuit diagrams** — AND, OR, NAND, NOR, XOR, XNOR, NOT, and BUF gates (2–6 inputs each), drawn as clean SVG with live signal state.
+- **Circuit diagrams** — AND, OR, NAND, NOR, XOR, XNOR, NOT, BUF, and MUX gates, drawn as clean SVG with live signal state.
+- **Programmable MUX** — Create custom multiplexers on the fly that act as mini-gate-arrays (e.g., `AluMux = MUX(and, or)`).
 - **Truth tables** — click a row to drive the circuit; rows update the diagram instantly.
-- **Karnaugh maps** — 2 to 6 inputs, with the Quine–McCluskey minimal cover and coloured groups (exact minimum when the search is small enough).
+- **Karnaugh maps** — 2 to 6 inputs, with the Quine–McCluskey minimal cover, coloured groups, and minterm numbering.
 - **Boolean expressions** — both the structural expression of your circuit and the simplified sum-of-products form, rendered as LaTeX.
 - **Timing diagrams** — optional per-gate delay; waveform view and/or animated bit-travelling view.
 - **Bubble pushing** — De Morgan symbol matching, with per-gate manual flips.
@@ -26,7 +27,9 @@ Draw logic circuits, truth tables, Karnaugh maps, and timing diagrams straight f
 
 ## The block syntax
 
-One gate per line: `(inputs) GATE (output)`.
+One gate per line: `(inputs) GATE (output)`. 
+
+Gate names are case-insensitive, and you can use symbols like `&`, `|`, `^`, and `!` as shorthand.
 
 ```logic
 (a,b) XOR (sum)
@@ -34,6 +37,14 @@ One gate per line: `(inputs) GATE (output)`.
 ```
 
 Signals no gate drives are the inputs; signals nothing uses are the outputs. Names may contain letters, digits, and `_`. Comments start with `#` or `//`.
+
+### Programmable MUX
+You can define a custom MUX at the top of your block. It requires a power of 2 operations (2, 4, 8). The selector bits choose which operation is applied to the two data inputs (`a`, `b`).
+
+```logic
+AluMux = MUX(and, or, xor, nand)
+(p1, p2, s0, s1) AluMux (y)
+```
 
 Directives (at the top of a block):
 
@@ -47,23 +58,31 @@ Directives (at the top of a block):
 | `@delay 0.5` / `@delay random` / `@delay off` | Per-gate delay (0–30 s, or random 0–5 s). |
 | `@timing-graph` / `@timing-animation` / `@timing-both` | Delay on, with the chosen timing view. |
 
-## Companion extension: image import (WIP, not ready for shipment)
+## Companion extension: image import
 
 The separate **Logic Graph – Image Import** extension turns a picture of a circuit into a block, entirely on your device. Install both plugins to use it; this plugin works fully without it. See that extension's README for details.
 
 ## Installing
 
-1. Copy both plugin folders into `<vault>/.obsidian/plugins/<id>/`.
-2. Enable them in **Settings → Community plugins**.
+1. Search for "Logic Graph" in **Settings → Community plugins → Browse**.
+2. Or copy both plugin folders into `<vault>/.obsidian/plugins/<id>/` and enable them manually.
 
 (You only need the import extension if you want to import from images.)
 
 ## Known limits
 
 - Truth tables, Karnaugh maps, and minimisation work up to **12 inputs** (2ⁿ rows).
-- Diagrams and simulation work up to **32 inputs** and **256 gates**.
+- Diagrams and simulation work up to **32 inputs** and **256 gates** (configurable in settings).
+- MUXes can take up to **16 inputs** (configurable in settings).
 - Very large circuits may export to PNG with fine detail compressed; SVG export is exact.
 - Timing animation is illustrative; for very fast gate chains several sprites may overlap.
+
+## Contributors
+
+A huge thank you to the people who have helped improve Logic Graph by reporting bugs and suggesting features:
+
+- **MaiXiangBao** ([@MxBlacker](https://github.com/MxBlacker))
+  - Reported issue: [MathJax lazy-loading race condition](https://github.com/Clemm0/Logic-Graph/issues/1)
 
 ## Reporting issues
 

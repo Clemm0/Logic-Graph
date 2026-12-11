@@ -1,12 +1,15 @@
 // packages/logic-graph/src/main.js
-import { Plugin, loadMathJax } from "obsidian";
+import { Plugin, loadMathJax, Notice } from "obsidian";
 import { GATES } from "./core/gates.js";
 import { parse } from "./core/parser.js";
+import { parseNaturalText } from "./core/natural.js";
 import { LogicGraphSettingTab } from "./settings/tab.js";
 import { sanitizeSettings } from "./settings/settings.js";
 import { PROVIDERS } from "./settings/providers.js";
 import { fence, TemplateModal } from "./templates.js";
 import { renderBlock } from "./ui/block.js";
+import { NaturalLanguageModal } from "./ui/natural-modal.js";
+import { t, setLanguage } from "./i18n.js";
 
 export default class LogicGraphPlugin extends Plugin {
   constructor() {
@@ -27,12 +30,10 @@ export default class LogicGraphPlugin extends Plugin {
     };
 
     ["logic", "Logic", "logic-graph"].forEach((lang) => {
-      // Made the processor ASYNC to wait for MathJax
       this.registerMarkdownCodeBlockProcessor(lang, async (source, el) => {
         try {
           await loadMathJax();
         } catch (e) {}
-        
         const handle = renderBlock(source, el, this);
         if (handle && handle.dispose) this.liveBlocks.add(handle);
       });
@@ -40,35 +41,58 @@ export default class LogicGraphPlugin extends Plugin {
 
     this.addCommand({
       id: "insert-block",
-      name: "Insert logic block",
+      name: t('cmd_insert'),
       editorCallback: (ed) => ed.replaceSelection(fence("(a,b) AND (c)\n(c,b) XOR (d)\n(d) NOT (y)"))
     });
     
     this.addCommand({
       id: "insert-help",
-      name: "Insert help block (@help)",
+      name: t('cmd_help'),
       editorCallback: (ed) => ed.replaceSelection(fence("@help"))
     });
     
     this.addCommand({
       id: "insert-template",
-      name: "Insert logic block from template…",
-      editorCallback: (ed) => new TemplateModal(this.app, (t) => ed.replaceSelection(fence(t.code))).open()
+      name: t('cmd_template'),
+      editorCallback: (ed) => new TemplateModal(this.app, (tpl) => ed.replaceSelection(fence(tpl.code))).open()
     });
     
     this.addCommand({
       id: "wrap-selection",
-      name: "Wrap selection in logic block",
+      name: t('cmd_wrap'),
       editorCallback: (ed) => {
         const sel = ed.getSelection();
         ed.replaceSelection(fence(sel || "(a,b) AND (y)"));
       }
     });
 
+    this.addCommand({
+      id: "insert-natural-language",
+      name: t('cmd_natural'),
+      editorCallback: (ed) => {
+        const selection = ed.getSelection();
+        const processText = (text) => {
+          if (!text) return;
+          try {
+            const logicCode = parseNaturalText(text);
+            ed.replaceSelection(fence(logicCode));
+          } catch (e) {
+            new Notice(t('nlp_err', e.message));
+          }
+        };
+
+        if (selection) {
+          processText(selection);
+        } else {
+          new NaturalLanguageModal(this.app, (text) => processText(text)).open();
+        }
+      }
+    });
+
     Object.keys(GATES).forEach((type) => {
       this.addCommand({
         id: "gate-" + type.toLowerCase(),
-        name: `Insert gate line: ${type}`,
+        name: t('cmd_gate', type),
         editorCallback: (ed) => ed.replaceSelection(GATES[type].min === 1 ? `(a) ${type} (y)\n` : `(a,b) ${type} (y)\n`)
       });
     });
@@ -76,7 +100,7 @@ export default class LogicGraphPlugin extends Plugin {
     ["@simplify structural", "@bubbles", "@timing-both", "@timing-graph", "@timing-animation", "@hide table", "@show kmap"].forEach((d) => {
       this.addCommand({
         id: "directive-" + d.slice(1).replace(/\s+/g, "-"),
-        name: `Insert directive: ${d}`,
+        name: t('cmd_directive', d),
         editorCallback: (ed) => ed.replaceSelection(d + "\n")
       });
     });
@@ -101,10 +125,12 @@ export default class LogicGraphPlugin extends Plugin {
 
   async loadSettings() {
     this.settings = sanitizeSettings(await this.loadData());
+    setLanguage(this.settings.language);
   }
 
   async saveSettings() {
     this.settings = Object.assign(this.settings, sanitizeSettings(this.settings));
+    setLanguage(this.settings.language);
     await this.saveData(this.settings);
   }
 }
