@@ -14,14 +14,17 @@ Draw logic circuits, truth tables, Karnaugh maps, and timing diagrams straight f
 ## Features
 
 - **Circuit diagrams** — AND, OR, NAND, NOR, XOR, XNOR, NOT, BUF, and MUX gates, drawn as clean SVG with live signal state.
+- **Write in Plain Language** — Describe your circuit in English, Italian, Spanish, French, German, Russian, or Chinese, and the plugin will generate the code block automatically.
+- **Multi-language Interface** — The entire settings menu, help reference, and UI is fully localized into 7 major languages.
+- **Step-by-Step Reduction** — When simplifying a circuit, you can expand a collapsible menu to see exactly which De Morgan's laws or absorption rules were applied.
 - **Programmable MUX** — Create custom multiplexers on the fly that act as mini-gate-arrays (e.g., `AluMux = MUX(and, or)`).
 - **Truth tables** — click a row to drive the circuit; rows update the diagram instantly.
 - **Karnaugh maps** — 2 to 6 inputs, with the Quine–McCluskey minimal cover, coloured groups, and minterm numbering.
 - **Boolean expressions** — both the structural expression of your circuit and the simplified sum-of-products form, rendered as LaTeX.
 - **Timing diagrams** — optional per-gate delay; waveform view and/or animated bit-travelling view.
 - **Bubble pushing** — De Morgan symbol matching, with per-gate manual flips.
-- **Circuit reduction** — structural rewrites (double NOT, NOT-into-NAND/NOR, merged cascades, absorption, shared gates, buffers) and two-level methods (SOP, POS, NAND-NAND, NOR-NOR). Every reduced circuit is verified against the original before it is shown.
-- **Export** — copy the truth table as Markdown, the expressions as LaTeX, the circuit as Mermaid, or save the diagram as PNG/SVG into your vault.
+- **Circuit reduction** — structural rewrites and two-level methods (SOP, POS, NAND-NAND, NOR-NOR). Every reduced circuit is verified against the original.
+- **Export** — copy the truth table as Markdown, the expressions as LaTeX, the circuit as Mermaid, or save the diagram as PNG/SVG.
 - **Templates** — half adder, full adder, multiplexer, decoder, majority, parity, XOR-from-NAND.
 - **`@help`** — drop `@help` into a block for a full in-app reference with live examples.
 
@@ -45,6 +48,9 @@ You can define a custom MUX at the top of your block. It requires a power of 2 o
 AluMux = MUX(and, or, xor, nand)
 (p1, p2, s0, s1) AluMux (y)
 ```
+
+### Natural Language Input
+You can generate a circuit using the command palette (`Ctrl/Cmd + P` -> **"Write circuit in plain language"**). For example, typing *"an AND gate with inputs a and b send it to an OR gate with c"* will generate the correct logic block. This works in all supported languages!
 
 Directives (at the top of a block):
 
