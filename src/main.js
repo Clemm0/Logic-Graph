@@ -1,5 +1,5 @@
 // packages/logic-graph/src/main.js
-import { Plugin } from "obsidian";
+import { Plugin, loadMathJax } from "obsidian";
 import { GATES } from "./core/gates.js";
 import { parse } from "./core/parser.js";
 import { LogicGraphSettingTab } from "./settings/tab.js";
@@ -27,7 +27,12 @@ export default class LogicGraphPlugin extends Plugin {
     };
 
     ["logic", "Logic", "logic-graph"].forEach((lang) => {
-      this.registerMarkdownCodeBlockProcessor(lang, (source, el) => {
+      // Made the processor ASYNC to wait for MathJax
+      this.registerMarkdownCodeBlockProcessor(lang, async (source, el) => {
+        try {
+          await loadMathJax();
+        } catch (e) {}
+        
         const handle = renderBlock(source, el, this);
         if (handle && handle.dispose) this.liveBlocks.add(handle);
       });
