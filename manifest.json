@@ -1,7 +1,7 @@
 {
   "id": "logic-graph-dev",
   "name": "Logic Graph (dev)",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "minAppVersion": "1.5.0",
   "description": "Draw logic gate circuits and generate truth tables from a simple text code block.",
   "author": "Clemm0",
